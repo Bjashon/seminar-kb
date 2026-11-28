@@ -1,0 +1,724 @@
+<!--TEMPLATE
+The claude.ai copy of the parallel text (chapter 6 of the Apontamentos) without its content.
+build_artifact.py (next to this file) fills it from papers/texto/*.txt; this comment is dropped.
+Placeholders (in HTML they sit in comments, in JavaScript in /* */):
+  @@TITLE@@ / @@TITLE_JS@@   the title
+  @@TOC@@                    the table of contents (modules and sections)
+  @@BODY@@                   the modules: rows of the parallel text
+  @@MODULE_TEXT@@            plain text of every module (TeX kept) for the lecturer and the card set
+  @@REFERENCE@@              what the lecturer is told about the chapter
+  @@SITE_JS@@                the site's address, from SEMINAR_SITE_URL (never in the repo)
+  @@PICKS_JS@@               artifacts/picks.js
+  @@FONTS@@                  CMU Serif (projects/gerstenhaber/artifact/fonts) as data: URIs
+Two builds from this one file: the claude.ai copy and, with --site, the page on the site (the text
+only: no lecturer, no card set, nothing saved). Lines between the markers "claude-only" and
+"/claude-only" (an HTML comment in the page, a /* */ comment in a script, each marker on a line of
+its own) are in the claude.ai copy only; between "site-only" and "/site-only", in the site's only.
+-->
+<title>@@TITLE@@</title>
+<!--claude-only-->
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--/claude-only-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/*@@FONTS@@*/
+/* Layout: a bilingual edition. Rows of two cells -- Russian left, Portuguese right -- so a sentence
+   and its translation sit side by side; formulas and figures span both columns. One light theme
+   on purpose: white paper, black text (as in her other course). Cobalt of azulejo tiles for the
+   Portuguese side and the controls, a yellow marker for the paired sentence. */
+:root {
+  --paper: #ffffff;
+  --ink: #1b1d22;
+  --ink-soft: #5f6470;
+  --rule: #e1e3e8;
+  --wash: #f5f6f8;
+  --accent: #1d4f91;        /* azulejo cobalt: Portuguese label, links, buttons */
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eef8;
+  --hover: #eef2f9;         /* pointer over a sentence: both halves */
+  --marker: #ffe27a;        /* the paired sentence */
+  --marker-src: #fff4c4;    /* the sentence she selected or clicked */
+  --def-bg: #f1f5fb;
+  --thm-bar: #1d4f91;
+  --ex-bg: #f7f7f5;
+  --sol-bg: #fbfbfa;
+  --note: #8a5a00;
+  --bad: #b3303a;
+  --good: #1c7a49;
+  --f-body: "CMU Serif", "Latin Modern Roman", "Times New Roman", Times, serif;
+  --f-ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --drawer-w: 440px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 96px; }
+body { background: var(--paper); color: var(--ink); font: 18px/1.6 var(--f-body); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+a { color: var(--accent); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: var(--paper); border-bottom: 1px solid var(--rule);
+  padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top-in { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font: 700 15px/1.2 var(--f-ui); letter-spacing: .01em; margin-right: auto; min-width: 0; }
+.brand small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 11px; font: 600 13.5px/1.2 var(--f-ui); color: var(--ink-soft); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.btn { border: 1px solid var(--accent); background: none; color: var(--accent); border-radius: 8px; padding: 6px 12px; font: 600 13.5px/1.2 var(--f-ui); cursor: pointer; }
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.colhead { max-width: 1320px; margin: 6px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px;
+  font: 700 12px/1.2 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+.colhead .pt { color: var(--accent); }
+
+/* ---------- page ---------- */
+.layout { max-width: 1320px; margin: 0 auto; padding-block: 24px 120px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.main { min-width: 0; }
+.hero { max-width: 1320px; margin: 0 auto 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
+.hero h1 { font: 700 clamp(28px, 3.6vw, 40px)/1.12 var(--f-body); margin: 0 0 10px; text-wrap: balance; }
+.hero .pt h1 { color: var(--accent); }
+.hero p { margin: 0 0 8px; color: var(--ink-soft); font-size: 16.5px; }
+.howto { grid-column: 1 / -1; margin-top: 14px; font: 15px/1.5 var(--f-ui); color: var(--ink-soft); background: var(--wash); border-radius: 8px; padding: 10px 14px; }
+.howto b { color: var(--ink); }
+
+.toc-wrap { max-width: 1320px; margin: 0 auto 36px; }
+.toc { font: 15px/1.45 var(--f-ui); columns: 2 340px; column-gap: 48px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.toc .tm { break-inside: avoid; margin-bottom: 10px; }
+.toc .tm > a { font-weight: 700; color: var(--ink); text-decoration: none; display: block; }
+.toc .tm > a span { color: var(--accent); font-weight: 600; }
+.toc .ts { display: block; padding-left: 14px; color: var(--ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+section.module { margin: 0 0 64px; }
+.mod-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; border-top: 3px solid var(--ink); padding-top: 12px; margin: 0 0 18px; }
+.mod-h .eyebrow { font: 700 12.5px/1.2 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+.mod-h .pt .eyebrow { color: var(--accent); }
+.mod-h h2 { font: 700 26px/1.2 var(--f-body); margin: 0; text-wrap: balance; }
+
+/* a row: one sentence group, Russian | Portuguese */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px;
+  background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat; }
+.c { min-width: 0; }
+.c > p { margin: 0 0 12px; }
+.c.pt { hyphens: auto; }
+.c.ru { hyphens: auto; }
+.row.h .c { font: 700 19px/1.3 var(--f-body); padding: 14px 0 6px; }
+.row.h .c .num { color: var(--ink-soft); font-weight: 400; margin-right: 6px; }
+.row.item .c > p { padding-left: 2.2em; text-indent: -2.2em; }
+.row.item2 .c > p { padding-left: 4.2em; text-indent: -2.2em; }
+.lbl { display: inline-block; min-width: 2.2em; text-indent: 0; }
+.row.cont1 .c { padding-left: 2.2em; }
+.row.cont2 .c { padding-left: 4.4em; }
+.row.math.cont1 { padding-left: 2.2em; }
+.row.math.cont2 { padding-left: 4.4em; }
+.row.math.split.cont1, .row.math.split.cont2 { padding-left: 0; }
+.row.foot .c > p { font-size: 15px; color: var(--ink-soft); }
+.row.foot sup { color: var(--accent); font-weight: 700; margin-right: 4px; }
+.row.note .c.ru > p { font: 14.5px/1.5 var(--f-ui); color: var(--note); border-left: 3px solid #e7c46a; padding-left: 10px; }
+.row.math { display: block; background: none; overflow-x: auto; overflow-y: hidden; margin: 2px 0 12px; padding: 2px 0; }
+.row.math.split { display: grid; overflow: visible; background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat; }
+.row.math.split .c { overflow-x: auto; overflow-y: hidden; }
+mjx-container[display="true"] { margin: 0.4em 0 !important; }
+/* an inline formula wider than its column: its own line, scrolled sideways (fitInline) */
+.c mjx-container.mj-wide { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 4px 0; padding-bottom: 2px; }
+.row.math mjx-container[display="true"] { min-width: min-content; }
+figure { margin: 6px 0 18px; text-align: center; }
+figure img, figure svg { max-width: min(100%, 520px); height: auto; }
+figure img.orig { mix-blend-mode: multiply; }
+figcaption { font: 14px/1.45 var(--f-ui); color: var(--ink-soft); margin-top: 6px; }
+.box .bh .added { font: 400 11.5px/1.6 var(--f-ui); color: var(--ink-soft); vertical-align: 2px; }
+.box .bh .added, figcaption .added { display: inline-block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+figcaption .pt { color: var(--accent); }
+
+/* boxes as in the notes: definition, statement, example, remark, exercise, solution */
+.box { margin: 10px 0 18px; border-radius: 6px; }
+.box > .row:first-child .c { padding-top: 10px; }
+.box > .row:last-child .c > p:last-child { margin-bottom: 10px; }
+.box .bh .c { font: 700 16px/1.3 var(--f-ui); color: var(--ink); padding-bottom: 4px; }
+.box .bh .c.pt { color: var(--accent); }
+.box.def { background: var(--def-bg); padding: 0 16px; }
+.box.thm { border-left: 4px solid var(--thm-bar); padding: 0 16px; background: #fafbfd; }
+.box.thm .c > p { font-style: italic; }
+.box.ex { background: var(--ex-bg); padding: 0 16px; }
+.box.obs, .box.notation { border-left: 2px solid var(--rule); padding: 0 16px; }
+.box.proof { padding: 0 16px; }
+.box.proof .bh .c { font-style: italic; font-weight: 400; }
+.box.proof > .row:last-child .c.ru > p:last-child::after, .box.proof > .row:last-child .c.pt > p:last-child::after { content: "  ∎"; color: var(--ink-soft); }
+.box.exer { border: 1px solid var(--rule); padding: 0 16px; }
+.box.exer .bh .c { font-size: 17px; }
+details.sol { margin: 0 0 26px; border: 1px solid var(--rule); border-top: 1px dashed var(--rule); border-radius: 0 0 6px 6px; background: var(--sol-bg); }
+details.sol > summary { cursor: pointer; font: 600 14.5px/1.3 var(--f-ui); color: var(--accent); padding: 9px 16px; list-style: none; }
+details.sol > summary::-webkit-details-marker { display: none; }
+details.sol > summary::before { content: "▸ "; }
+details.sol[open] > summary::before { content: "▾ "; }
+details.sol > .box.sol { margin: 0; padding: 0 16px 6px; }
+.box.exer:has(+ details.sol) { border-radius: 6px 6px 0 0; border-bottom: 0; margin-bottom: 0; }
+
+/* the pairs */
+.sg { border-radius: 3px; transition: background-color .12s; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { .sg.hov { background: var(--marker-src); } }
+/* iOS delivers a tap on plain text as a click only to something that looks clickable */
+@media (hover: none) { .main .sg { cursor: pointer; } }
+.sg.src { background: var(--marker-src); }
+.sg.lit { background: var(--marker); box-shadow: 0 0 0 1.5px var(--marker); }
+body.sel-ru .c.pt, body.sel-pt .c.ru { -webkit-user-select: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .sg { transition: none; } }
+
+/* one language only */
+body.v-ru .c.pt, body.v-pt .c.ru, body.v-ru .colhead .pt, body.v-pt .colhead .ru { display: none; }
+body.v-ru .row, body.v-pt .row, body.v-ru .mod-h, body.v-pt .mod-h, body.v-ru .colhead, body.v-pt .colhead, body.v-ru .hero, body.v-pt .hero { grid-template-columns: minmax(0, 1fr); background: none; }
+body.v-ru .main, body.v-pt .main { max-width: 760px; margin: 0 auto; }
+
+/* phone and narrow windows: the Portuguese under the Russian */
+@media (max-width: 820px) {
+  body { font-size: 17px; }
+  .row, .row.math.split, .mod-h, .hero, .colhead { grid-template-columns: minmax(0, 1fr); background: none; }
+  body:not(.v-ru):not(.v-pt) .row:not(.math):not(.h):not(.bh) .c.pt { border-left: 2px solid var(--accent); padding-left: 10px; margin: -4px 0 14px; font-size: 16px; color: #2a2f3a; }
+  body:not(.v-ru):not(.v-pt) .row.bh { display: flex; flex-wrap: wrap; column-gap: 10px; }
+  body:not(.v-ru):not(.v-pt) .row.bh .c.pt { padding-top: 10px; }
+  body:not(.v-ru):not(.v-pt) .row.h .c.pt { padding-top: 0; color: var(--accent); }
+  .colhead { display: none; }
+  .mod-h .pt h2 { font-size: 21px; color: var(--accent); }
+  .box.def, .box.thm, .box.ex, .box.obs, .box.notation, .box.proof, .box.exer, details.sol > .box.sol { padding: 0 10px; }
+  .brand small { display: none; }
+}
+
+/* ---------- lecturer ---------- */
+.ask-fab { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 41;
+  border-radius: 999px; padding: 12px 18px; font: 600 15px/1.2 var(--f-ui); box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(var(--drawer-w), 100vw); z-index: 50; background: var(--paper); border-left: 1px solid var(--rule);
+  box-shadow: -18px 0 40px -24px rgba(0,0,0,.45); display: flex; flex-direction: column; font: 15.5px/1.5 var(--f-ui);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.drawer-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.drawer-head .t { font: 700 18px/1.2 var(--f-ui); margin-right: auto; }
+.x { border: 0; background: none; font: 24px/1 system-ui, sans-serif; color: var(--ink-soft); cursor: pointer; padding: 2px 8px; }
+.drawer-note { font-size: 13px; color: var(--ink-soft); padding: 8px 14px 0; }
+.msgs { flex: 1; overflow-y: auto; padding: 10px 14px; }
+.msg { margin: 0 0 14px; }
+.msg .w { display: block; font: 700 12px/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+.msg.me .body { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; }
+.msg .body p { margin: 0 0 8px; }
+.msg .body .q { display: block; border-left: 3px solid var(--marker); padding-left: 8px; color: var(--ink-soft); margin-top: 4px; }
+.msg.pending .body { color: var(--ink-soft); }
+.msg .body mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.composer { border-top: 1px solid var(--rule); padding: 10px 14px; }
+.composer textarea { width: 100%; min-height: 72px; resize: vertical; font: 15.5px/1.45 var(--f-ui); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; color: var(--ink); background: var(--paper); }
+.composer .row2 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.chat-err { color: var(--bad); font-size: 13.5px; margin-right: auto; }
+.quote-chip { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; background: var(--wash); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; }
+.quote-chip .qc-t { flex: 1; min-width: 0; max-height: 5.5em; overflow: hidden; }
+@media (min-width: 1100px) { body.drawer-open .top, body.drawer-open .layout { padding-right: calc(var(--drawer-w) + 16px); } }
+/* ---------- quizzes after a module ---------- */
+.quiz { max-width: 860px; margin: 34px 0 10px; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 17px; }
+.quiz > h3 { font: 700 20px/1.3 var(--f-body); margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.quiz > h3 small { font: 400 14px/1.3 var(--f-ui); color: var(--ink-soft); }
+.quiz .q { border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; margin: 10px 0; background: var(--paper); }
+.quiz .qt { margin-bottom: 8px; }
+.quiz .opts { display: grid; gap: 6px; }
+.quiz .opt { text-align: left; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 5px; padding: 8px 12px; font: 16.5px/1.45 var(--f-body); cursor: pointer; }
+.quiz .opt:hover:not([disabled]) { border-color: var(--accent); }
+.quiz .opt[disabled] { cursor: default; }
+.quiz .opt.right { border-color: var(--good); box-shadow: inset 3px 0 0 var(--good); }
+.quiz .opt.wrong { border-color: var(--bad); box-shadow: inset 3px 0 0 var(--bad); }
+.quiz .fb { margin-top: 8px; font-size: 16px; }
+.quiz .fb b.r { color: var(--good); } .quiz .fb b.w { color: var(--bad); }
+.quiz .fb mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+.quiz-reset { margin-top: 6px; }
+/* each text twice: Russian, then the Portuguese in grey; the RU / PT switch keeps one */
+.quiz .ptg { display: block; color: var(--ink-soft); font-size: .92em; margin-top: 3px; }
+.quiz > h3 .ptg { display: inline; margin: 0; font-weight: 400; }
+.quiz-reset .ptg { display: inline; margin: 0 0 0 4px; color: inherit; font-size: inherit; }
+.quiz-reset .ptg::before { content: "· "; }
+body.v-ru .quiz .ptg, body.v-pt .quiz .rut { display: none; }
+body.v-pt .quiz .ptg { color: inherit; font-size: inherit; margin: 0; }
+body.v-pt .quiz > h3 .ptg { font-weight: 700; }
+body.v-pt .quiz-reset .ptg::before { content: none; }
+.js-err { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: #fff3f3; color: var(--bad);
+  border: 1px solid var(--bad); border-radius: 8px; padding: 8px 12px; font: 14px/1.4 var(--f-ui); display: flex; gap: 10px; align-items: flex-start; }
+.js-err span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.resume-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--paper); border-radius: 999px; padding: 6px 8px 6px 16px; font: 600 14px/1.2 var(--f-ui); box-shadow: 0 8px 24px -10px rgba(0,0,0,.5); }
+.resume-toast .btn { border-color: var(--paper); color: var(--paper); }
+.resume-toast .x { color: var(--paper); }
+</style>
+
+<script>
+// If the page's own script fails, say so on the page (otherwise nothing lights up and nobody knows why).
+window.addEventListener("error", function (e) {
+  var msg = String((e && e.message) || "");
+  if (!msg || /ResizeObserver|Script error/.test(msg)) return;
+  if (document.getElementById("js-err")) return;
+  var d = document.createElement("div");
+  d.id = "js-err"; d.className = "js-err"; d.setAttribute("role", "alert");
+  d.innerHTML = '<span></span><button type="button" class="x" aria-label="Закрыть">×</button>';
+  d.firstChild.textContent = "Ошибка скрипта страницы (подсветка может не работать): " + msg + (e.lineno ? " · строка " + e.lineno : "");
+  d.lastChild.addEventListener("click", function () { d.remove(); });
+  (document.body || document.documentElement).appendChild(d);
+});
+</script>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">@@TITLE@@<small>Álgebra Linear · capítulo 6 · параллельный текст</small></div>
+    <span class="seg" id="view" role="group" aria-label="Какие колонки показывать">
+      <button type="button" data-v="both" aria-pressed="true">RU · PT</button><button type="button" data-v="ru" aria-pressed="false">RU</button><button type="button" data-v="pt" aria-pressed="false">PT</button>
+    </span>
+    <button type="button" class="btn" id="sol-all">Открыть решения</button>
+  </div>
+  <div class="colhead" aria-hidden="true"><span class="ru">Русский перевод</span><span class="pt">Português · original</span></div>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <div class="hero">
+      <div class="c ru"><h1>Эндоморфизмы</h1><p>Глава 6 конспекта «Álgebra Linear»: эндоморфизмы, собственные значения и векторы, диагонализация, характеристический многочлен, кратности. Упражнения с решениями из конспекта.</p></div>
+      <div class="c pt" lang="pt"><h1>Endomorfismos</h1><p>Capítulo 6 dos apontamentos de Álgebra Linear: endomorfismos, valores e vetores próprios, diagonalização, polinómio característico, multiplicidades. Exercícios com resolução.</p></div>
+<!--claude-only-->
+      <div class="howto"><b>Как читать.</b> Наведи на предложение или щёлкни по нему — подсветится его пара в другой колонке. Выдели кусок текста в одной колонке — в другой загорятся соответствующие предложения. Под выделением — «＋ В карточки» и «Спросить про это».</div>
+<!--/claude-only-->
+<!--site-only-->
+      <div class="howto"><b>Как читать.</b> Наведи на предложение или щёлкни по нему — подсветится его пара в другой колонке. Выдели кусок текста в одной колонке — в другой загорятся соответствующие предложения. Лектор и набор карточек — в копии на claude.ai.</div>
+<!--/site-only-->
+    </div>
+    <nav class="toc-wrap" aria-label="Оглавление"><div class="toc"><!--@@TOC@@--></div></nav>
+<!--@@BODY@@-->
+  </main>
+</div>
+
+<!--claude-only-->
+<button class="btn solid ask-fab" id="ask-fab" hidden>Спросить лектора</button>
+<aside class="drawer" id="drawer" hidden aria-label="Спросить лектора">
+  <div class="drawer-head"><span class="t">Спросить лектора</span><button class="x" id="drawer-close" aria-label="Закрыть">×</button></div>
+  <div class="drawer-note">Отвечает Claude по тексту главы и модулю, который ты читаешь. Можно спрашивать и про португальские слова.</div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="composer" id="composer">
+    <textarea id="chat-in" placeholder="Например: почему матрица в примере 6.12 не меняется при другом выборе базиса E(2)?" aria-label="Сообщение"></textarea>
+    <div class="row2"><span class="chat-err" id="chat-err" aria-live="polite"></span>
+      <button type="button" class="btn small" id="chat-stop" hidden>Остановить</button><button type="button" class="btn small" id="chat-clear">Очистить</button><button type="submit" class="btn small solid" id="chat-send">Отправить</button></div>
+  </form>
+</aside>
+<!--/claude-only-->
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["$", "$"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "no-mj" }
+};
+</script>
+<script>
+// Everything in one function scope: the claude.ai viewer keeps globals of its own (a top-level
+// `const history` once stopped the whole script there), so the page declares no global names.
+(function () {
+"use strict";
+/*claude-only*/
+const MODULE_TEXT = /*@@MODULE_TEXT@@*/{};
+const REFERENCE = /*@@REFERENCE@@*/"";
+/*/claude-only*/
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window: not remembered */ } },
+};
+function typeset(el) {
+  const MJ = window.MathJax;
+  if (MJ && MJ.typesetPromise) return MJ.typesetPromise([el]).catch(() => {});
+  return Promise.resolve();
+}
+
+// ---------- inline formulas wider than their column ----------
+// MathJax does not break an inline formula; a long one would push the page wider than a phone.
+// Such a formula gets a line of its own and scrolls sideways; checked again when the width changes.
+function fitInline() {
+  for (const mj of document.querySelectorAll(".main .c mjx-container:not([display='true'])")) {
+    const cell = mj.closest(".c"), svg = mj.firstElementChild;
+    if (!cell || !svg || !cell.clientWidth) continue;
+    mj.classList.toggle("mj-wide", svg.getBoundingClientRect().width > cell.clientWidth - 4);
+  }
+}
+let fitTimer = 0;
+window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitInline, 150); });
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.sol")) fitInline(); }, true);
+(function waitMJ(n) {
+  const MJ = window.MathJax;
+  if (MJ && MJ.startup && MJ.startup.promise) MJ.startup.promise.then(fitInline);
+  else if (n < 100) setTimeout(() => waitMJ(n + 1), 100);
+})(0);
+
+// ---------- which columns: both, Russian, Portuguese (remembered in this browser) ----------
+function setView(v) {
+  document.body.classList.toggle("v-ru", v === "ru");
+  document.body.classList.toggle("v-pt", v === "pt");
+  $$("#view button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"));
+  store.set("al-view", v);
+}
+$("#view").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const keep = readingPlace(); setView(b.dataset.v); restoreTop(keep); } });
+setView(store.get("al-view", "both"));
+
+// ---------- solutions: all open / all closed ----------
+$("#sol-all").addEventListener("click", () => {
+  const all = $$("details.sol"), open = all.some(d => !d.open);
+  all.forEach(d => { d.open = open; });
+  $("#sol-all").textContent = open ? "Закрыть решения" : "Открыть решения";
+});
+
+// ---------- the pairs ----------
+// Every sentence is a span .sg[data-s] in both columns; the same data-s marks its translation.
+const PAIRS = new Map();
+$$(".main .sg").forEach(el => { const id = el.dataset.s; if (!PAIRS.has(id)) PAIRS.set(id, []); PAIRS.get(id).push(el); });
+const sideOf = el => { const c = el && el.closest(".c"); return c ? (c.classList.contains("pt") ? "pt" : "ru") : null; };
+function mark(ids, cls, srcSide) {
+  $$(".sg." + cls).forEach(e => e.classList.remove(cls));
+  if (cls === "lit") $$(".sg.src").forEach(e => e.classList.remove("src"));
+  ids.forEach(id => (PAIRS.get(id) || []).forEach(e => {
+    if (cls === "lit" && srcSide && sideOf(e) === srcSide) e.classList.add("src");
+    else e.classList.add(cls);
+  }));
+}
+// pointer over a sentence: both halves tinted
+document.addEventListener("mouseover", e => {
+  const sg = e.target.closest && e.target.closest(".main .sg");
+  mark(sg ? [sg.dataset.s] : [], "hov");
+});
+// a selection stays in its column: the other column cannot be selected while she drags
+document.addEventListener("pointerdown", e => {
+  const side = sideOf(e.target.closest && e.target.closest(".main .c"));
+  document.body.classList.toggle("sel-ru", side === "ru");
+  document.body.classList.toggle("sel-pt", side === "pt");
+});
+let pinned = null, selIds = [];
+function selectedPairs() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const range = sel.getRangeAt(0);
+  const startEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+  let side = sideOf(startEl);
+  if (!side) { const endEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement; side = sideOf(endEl); }
+  if (!side || !$(".main").contains(range.commonAncestorContainer)) return null;
+  const ids = [];
+  const rowA = startEl.closest(".row") || $(".main .row");
+  const endEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+  const rowB = (endEl && endEl.closest(".row")) || rowA;
+  // walk the rows from the first to the last one touched (in document order)
+  const rows = ROWS, a = rows.indexOf(rowA), b = rows.indexOf(rowB);
+  const from = a < 0 ? 0 : Math.min(a, b < 0 ? a : b), to = a < 0 ? rows.length - 1 : Math.max(a, b);
+  for (let i = from; i <= to && i - from < 400; i++) {
+    for (const sg of rows[i].querySelectorAll(".c." + side + " .sg")) if (range.intersectsNode(sg)) ids.push(sg.dataset.s);
+  }
+  return { ids, side };
+}
+const ROWS = $$(".main .row");
+let selTimer = 0;
+document.addEventListener("selectionchange", () => {
+  cancelAnimationFrame(selTimer);
+  selTimer = requestAnimationFrame(() => {
+    const p = selectedPairs();
+    if (p && p.ids.length) { pinned = null; selIds = p.ids; mark(p.ids, "lit", p.side); }
+    else if (selIds.length) { selIds = []; mark(pinned ? [pinned.id] : [], "lit", pinned && pinned.side); }
+  });
+});
+// a click or a tap (no selection) pins the pair until the next one. The listener sits on the
+// text itself, not on document: iOS does not pass a tap on plain text up to document.
+$(".main").addEventListener("click", e => {
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return;
+  if (e.target.closest("a, button, summary, .quiz")) return;
+  const sg = e.target.closest(".sg");
+  if (!sg || (pinned && pinned.id === sg.dataset.s)) { pinned = null; mark([], "lit"); return; }
+  pinned = { id: sg.dataset.s, side: sideOf(sg) };
+  mark([pinned.id], "lit", pinned.side);
+});
+document.addEventListener("click", e => {
+  if (pinned && !e.target.closest(".main, .drawer, .pk-panel, .pk-float")) { pinned = null; mark([], "lit"); }
+});
+
+// ---------- reading place ----------
+const MODULES = $$("section.module");
+const TOP = 110;
+function readingPlace() {
+  for (const r of ROWS) {
+    const b = r.getBoundingClientRect();
+    if (b.height && b.bottom > TOP) return { el: r, top: b.top };
+  }
+  return null;
+}
+function restoreTop(keep) {
+  if (!keep) return;
+  const shift = keep.el.getBoundingClientRect().top - keep.top;
+  if (Math.abs(shift) > 1) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+}
+function currentModule() {
+  let cur = MODULES[0];
+  for (const m of MODULES) if (m.getBoundingClientRect().top < TOP + 40) cur = m;
+  return cur;
+}
+
+/*claude-only*/
+// ---------- ask the lecturer (Claude via the `sample` capability) ----------
+const RULES_ASK = `Ты — лектор по линейной алгебре. Студентка читает главу 6 «Endomorfismos» португальского конспекта «Álgebra Linear» в двух колонках: слева русский перевод, справа португальский оригинал. Она профессиональный математик (алгебраист), португальский знает хуже.
+Как отвечать:
+- по-русски, коротко: 3–10 строк, без вступлений и пересказа вопроса;
+- формулы в $…$ и $$…$$, только стандартные команды MathJax;
+- если спрашивают про португальское слово или оборот — перевод, смысл в этом месте и, если есть, принятый русский термин;
+- выкладки — по строкам, до конца; ничего «очевидного»;
+- обозначения и номера (определение 6.10, пример 6.12, упражнение 3) — как в конспекте; не выдумывай номеров, которых нет в тексте ниже;
+- если в конспекте опечатка — скажи прямо, где и как должно быть.`;
+let sample = null, ctl = null, busy = false, askQuote = null;
+const chatLog = [];
+const drawer = $("#drawer"), msgs = $("#msgs");
+function setDrawer(open) {
+  const keep = readingPlace();
+  drawer.hidden = !open;
+  document.body.classList.toggle("drawer-open", open);
+  restoreTop(keep);
+}
+function renderMD(text) {
+  const math = [];
+  let t = String(text).replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$[^$\n]+?\$|\\\([\s\S]+?\\\)/g, m => { math.push(m); return "\u0000" + (math.length - 1) + "\u0000"; });
+  t = esc(t);
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  const blocks = t.split(/\n{2,}/).map(b => {
+    const lines = b.split("\n");
+    if (lines.every(l => /^\s*[-*•]\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*[-*•]\s+/, "")) + "</li>").join("") + "</ul>";
+    if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) return "<ol>" + lines.map(l => "<li>" + inline(l.replace(/^\s*\d+[.)]\s+/, "")) + "</li>").join("") + "</ol>";
+    return "<p>" + lines.map(inline).join("<br>") + "</p>";
+  });
+  return blocks.join("").replace(/\u0000(\d+)\u0000/g, (_, i) => esc(math[+i]));
+}
+function setMath(el, html) { el.innerHTML = html; typeset(el); }
+function addMsg(who, text, cls) {
+  const d = document.createElement("div");
+  d.className = "msg " + (cls || "");
+  d.innerHTML = `<span class="w">${esc(who)}</span><div class="body"></div>`;
+  const body = d.querySelector(".body");
+  if (text) setMath(body, cls === "me" ? "<p>" + esc(text).split("\n").map(l => l.startsWith("&gt; ") ? '<span class="q">' + l.slice(5) + "</span>" : l).join("<br>").replace(/<br><span/g, "<span") + "</p>" : renderMD(text));
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+  return body;
+}
+function renderChat() {
+  msgs.innerHTML = "";
+  if (!chatLog.length) addMsg("Лектор", "Спрашивай про любое место главы: определение, шаг выкладки, решение упражнения, португальское слово. Я вижу, какой модуль ты читаешь.");
+  chatLog.forEach(m => addMsg(m.role === "user" ? "Ты" : "Лектор", m.shown || m.content, m.role === "user" ? "me" : ""));
+}
+function showQuote() {
+  let q = $("#quote-chip");
+  if (!q) { q = document.createElement("div"); q.id = "quote-chip"; q.className = "quote-chip"; $("#composer").prepend(q); }
+  if (!askQuote) { q.hidden = true; $("#chat-in").placeholder = "Например: почему матрица в примере 6.12 не меняется при другом выборе базиса E(2)?"; return; }
+  q.hidden = false;
+  q.innerHTML = '<span>Про это место:</span><span class="qc-t"></span><button type="button" class="x" aria-label="Убрать">×</button>';
+  setMath(q.querySelector(".qc-t"), esc(askQuote.text));
+  q.querySelector(".x").addEventListener("click", () => { askQuote = null; showQuote(); });
+  $("#chat-in").placeholder = "Что именно объяснить? Можно оставить пустым";
+}
+function openDrawer() { setDrawer(true); renderChat(); $("#chat-in").focus(); }
+$("#ask-fab").addEventListener("click", openDrawer);
+$("#drawer-close").addEventListener("click", () => setDrawer(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) setDrawer(false); });
+document.addEventListener("pk-ask", e => {
+  if (!sample) { addMsg("Лектор", "Лектор работает, только когда страница открыта в Claude."); return; }
+  askQuote = e.detail; openDrawer(); showQuote(); $("#chat-in").focus();
+});
+$("#chat-clear").addEventListener("click", () => { if (busy) return; chatLog.length = 0; $("#chat-err").textContent = ""; renderChat(); });
+$("#chat-stop").addEventListener("click", () => { if (ctl) ctl.abort(); });
+$("#composer").addEventListener("submit", e => { e.preventDefault(); const v = $("#chat-in").value.trim(); if (v || askQuote) { $("#chat-in").value = ""; send(v || "Объясни это место."); } });
+$("#chat-in").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#composer").requestSubmit(); } });
+const ERR = {
+  not_granted: "Доступ к Claude для этой страницы не разрешён — вопросы лектору недоступны.",
+  sampling_disabled: "Claude недоступен для этого аккаунта.",
+  rate_limited: "Слишком много запросов подряд. Подожди немного и спроси ещё раз.",
+  session_expired: "Сессия истекла — войди в Claude заново.",
+  prompt_too_large: "Разговор стал слишком длинным. Нажми «Очистить» и задай вопрос заново.",
+  refused: "Claude отказался отвечать на такую формулировку. Попробуй переспросить иначе.",
+  empty_completion: "Ответ пустой. Попробуй сформулировать вопрос проще.",
+};
+async function send(text) {
+  if (busy || !sample) return;
+  const q = askQuote; askQuote = null; showQuote();
+  const full = q ? text + "\n\n" + window.PICKS.quoteFor(q) : text;
+  const shown = q ? text + "\n> " + q.text : text;
+  chatLog.push({ role: "user", content: full, shown });
+  addMsg("Ты", shown, "me");
+  const body = addMsg("Лектор", "", "pending");
+  body.textContent = "Думаю…";
+  const mod = (q && q.module && document.getElementById(q.module)) || currentModule();
+  const modText = (MODULE_TEXT[mod.id] || "").slice(0, 70000);
+  const turns = chatLog.slice(-16).map(m => ({ role: m.role, content: m.content }));
+  const rules = RULES_ASK + "\n\n" + REFERENCE + `\n\nСейчас она читает модуль «${mod.dataset.title}». Его текст (русский перевод, затем португальский оригинал; формулы в TeX):\n` + modText;
+  busy = true; ctl = new AbortController();
+  $("#chat-send").disabled = true; $("#chat-stop").hidden = false; $("#chat-err").textContent = "";
+  try {
+    const { text: answer, truncated } = await sample([{ role: "user", content: rules }, { role: "assistant", content: "Понял. Жду вопрос." }].concat(turns), {
+      cache: false, signal: ctl.signal,
+      onText: ({ text: t }) => { body.textContent = t; msgs.scrollTop = msgs.scrollHeight; },
+    });
+    chatLog.push({ role: "assistant", content: answer });
+    body.parentElement.classList.remove("pending");
+    setMath(body, renderMD(answer) + (truncated ? "<p><i>Ответ оборвался — напиши «продолжи».</i></p>" : ""));
+  } catch (e) {
+    body.parentElement.classList.remove("pending");
+    if (e && e.text) { chatLog.push({ role: "assistant", content: e.text }); setMath(body, renderMD(e.text)); }
+    else { body.parentElement.remove(); chatLog.pop(); }
+    if (!e || e.code !== "cancelled") $("#chat-err").textContent = (e && ERR[e.code]) || "Не получилось получить ответ. Попробуй ещё раз.";
+    if (e && ["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(e.code)) { sample = null; $("#ask-fab").hidden = true; }
+  } finally {
+    busy = false; ctl = null;
+    $("#chat-send").disabled = false; $("#chat-stop").hidden = true;
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+}
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("sample").then(s => { if (s) { sample = s; $("#ask-fab").hidden = false; } }).catch(() => { /* no lecturer in this view */ });
+}
+
+// ---------- reading place on claude.ai: the same on every device (db: data/users/<id>/progress) ----------
+let userMoved = false, lastPlace = "", placeTimer = 0, placeReady = false, placeRef = null;
+["wheel", "touchmove", "keydown", "mousedown"].forEach(t => window.addEventListener(t, () => { userMoved = true; }, { passive: true }));
+function afterMath(fn) {
+  let n = 0;
+  (function wait() {
+    const MJ = window.MathJax;
+    if (MJ && MJ.startup && MJ.startup.promise) MJ.startup.promise.then(() => setTimeout(fn, 60), fn);
+    else if (n++ < 80) setTimeout(wait, 100);
+    else fn();
+  })();
+}
+function showResumeToast() {
+  const t = document.createElement("div");
+  t.className = "resume-toast"; t.setAttribute("role", "status");
+  t.innerHTML = '<span>Ты остановилась здесь</span><button class="btn small" type="button">В начало</button><button class="x" type="button" aria-label="Закрыть">×</button>';
+  t.querySelector(".btn").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "instant" }); t.remove(); });
+  t.querySelector(".x").addEventListener("click", () => t.remove());
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 9000);
+}
+function restorePlace(id) {
+  if (!id || location.hash) { placeReady = true; return; }
+  afterMath(() => {
+    placeReady = true;
+    if (userMoved || window.scrollY > 200) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const sol = el.closest("details.sol"); if (sol) sol.open = true;
+    lastPlace = id;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - TOP + 6, behavior: "instant" });
+    showResumeToast();
+  });
+}
+window.addEventListener("scroll", () => {
+  if (!placeRef || !placeReady) return;
+  clearTimeout(placeTimer);
+  placeTimer = setTimeout(() => {
+    const p = readingPlace(); if (!p || !p.el.id || p.el.id === lastPlace) return;
+    lastPlace = p.el.id;
+    save({ place: p.el.id });
+  }, 1500);
+}, { passive: true });
+
+// One record per viewer, data/users/<id>/progress: {place, quiz2: {m1: {0: 2, ...}}}. Changes go out
+// as small patches, one at a time, and merge there (update merges nested objects).
+// Answers live under QK. A new name starts every quiz from scratch on all devices (28/11/2026: "quiz" -> "quiz2",
+// reset when the questions got their Portuguese); the old field is simply no longer read.
+const QK = "quiz2";
+let placeExists = false, saveQueue = Promise.resolve();
+function save(patch) {
+  if (!placeRef) return;
+  saveQueue = saveQueue.then(async () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (placeExists) await placeRef.update(patch);
+        else { await placeRef.set(Object.assign({ [QK]: {} }, patch)); placeExists = true; }
+        return;
+      } catch (e) {
+        if (e && e.code === "invalid_argument" && placeExists) { placeExists = false; continue; }  // removed elsewhere: create it again
+        if (e && e.code === "unavailable" && attempt === 0) { await new Promise(r => setTimeout(r, 500)); continue; }
+        console.warn("progress not saved", e);
+        if (patch.place) lastPlace = "";
+        return;
+      }
+    }
+  });
+}
+/*/claude-only*/
+/*site-only*/
+// The site's page keeps nothing: answers last until the page is closed. (QK: the quiz code below
+// names the field it would save to.)
+const QK = "quiz2";
+function save() {}
+/*/site-only*/
+
+// ---------- «Проверь себя» after a module ----------
+// The questions are in the page (built from lecture.json); the answers go to the record above.
+const quizApi = {};
+$$(".quiz[data-quiz]").forEach(box => {
+  const id = box.dataset.quiz, qs = $$(".q", box), reset = $(".quiz-reset", box), score = $(".quiz-score", box);
+  let answers = {};
+  function paint() {
+    qs.forEach((qd, i) => {
+      const a = +qd.dataset.a, j = answers[i], on = j !== undefined;
+      $$(".opt", qd).forEach((x, k) => {
+        x.disabled = on;
+        x.classList.toggle("right", on && k === a);
+        x.classList.toggle("wrong", on && k === j && j !== a);
+      });
+      const fb = $(".fb", qd);
+      fb.hidden = !on;
+      $$(".r", fb).forEach(x => { x.hidden = !(on && j === a); });
+      $$(".w", fb).forEach(x => { x.hidden = !(on && j !== a); });
+    });
+    const given = Object.keys(answers), right = given.filter(i => answers[i] === +qs[i].dataset.a).length;
+    score.textContent = given.length ? `${right} из ${given.length} верно` + (given.length === qs.length ? "" : ` · всего вопросов ${qs.length}`) : "";
+    reset.hidden = !given.length;
+  }
+  box.addEventListener("click", e => {
+    if (e.target.closest(".quiz-reset")) {
+      const patch = {};
+      Object.keys(answers).forEach(i => { patch[i] = null; });
+      answers = {}; paint();
+      save({ [QK]: { [id]: patch } });
+      return;
+    }
+    const b = e.target.closest(".opt"); if (!b) return;
+    const i = +b.closest(".q").dataset.i, j = +b.dataset.j;
+    if (answers[i] !== undefined) return;
+    answers[i] = j; paint();
+    save({ [QK]: { [id]: { [i]: j } } });
+  });
+  quizApi[id] = {
+    apply(remote) {
+      // answers given here before the record answered stay; the record adds the rest
+      Object.entries(remote || {}).forEach(([i, j]) => { if (typeof j === "number" && qs[i] && j < $$(".opt", qs[i]).length && answers[i] === undefined) answers[i] = j; });
+      paint();
+    },
+  };
+});
+
+/*claude-only*/
+if (window.claude && typeof window.claude.use === "function") {
+  Promise.all([window.claude.use("db"), window.claude.use("user")]).then(async ([db, user]) => {
+    const uid = db && user ? await user.id() : null;
+    if (!db || !uid) { placeReady = true; return; }
+    placeRef = db.doc("data/users/" + uid + "/progress");
+    const snap = await placeRef.get();
+    placeExists = snap.exists;
+    const d = (snap.exists && snap.data()) || {};
+    Object.entries(quizApi).forEach(([id, q]) => q.apply((d[QK] || {})[id]));
+    restorePlace(d.place);
+  }).catch(() => { placeReady = true; });
+}
+/*/claude-only*/
+})();
+</script>
+<script async id="MathJax-script" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<!--claude-only-->
+<script>window.PICKS_CONFIG = { project: "algebra-linear", title: /*@@TITLE_JS@@*/"", root: ".main", modules: "section.module",
+  reference: /*@@REFERENCE@@*/"", push: "drawer-open", closeOther: "#drawer-close", askButton: true, site: /*@@SITE_JS@@*/"" };</script>
+<script>
+/*@@PICKS_JS@@*/
+</script>
+<!--/claude-only-->

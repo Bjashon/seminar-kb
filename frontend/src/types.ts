@@ -101,6 +101,8 @@ export interface Project extends ProjectSummary {
   lecture_claude_url: string | null;
   /** "label" in lecture.json: set for a course that is not a lecture on a paper; the link then says "Курс на claude.ai", not "Лекция на claude.ai". */
   lecture_label: string | null;
+  /** The project has a text the page shows in full, in a frame (projects/<slug>/text.html). */
+  has_text: boolean;
 }
 
 export interface Board {

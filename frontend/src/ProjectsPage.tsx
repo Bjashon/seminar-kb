@@ -25,10 +25,13 @@ function formatSize(bytes: number): string {
  *  the project's files for download and, when the project has cards of its
  *  own, its trainer and board. A project's course is not read here: it lives
  *  on claude.ai, with the lecturer, and the page links to it ("claude_url"
- *  in lecture.json). */
+ *  in lecture.json). A project with a text of its own (projects/<slug>/text.html,
+ *  the parallel text of algebra-linear) shows it under «Читать текст», over the
+ *  whole pane, in a frame: it is a whole page with its own script. */
 export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, onImportCards }: Props) {
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null);
   const [current, setCurrent] = useState<Project | null>(null);
+  const [reading, setReading] = useState(false);
 
   useEffect(() => {
     api.listProjects().then((list) => {
@@ -53,6 +56,19 @@ export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, 
   // file is for (the project's files.json, see _file_groups on the server).
   const fileGroups = current ? current.file_groups : [];
 
+  if (current && current.has_text && reading) {
+    const url = api.projectTextUrl(current.slug);
+    return (
+      <div className="project-reader">
+        <div className="project-reader-bar article-actions">
+          <button onClick={() => setReading(false)}>← {current.title}</button>
+          <a href={url} target="_blank" rel="noopener noreferrer">В новой вкладке ↗</a>
+        </div>
+        <iframe src={url} title={current.title} />
+      </div>
+    );
+  }
+
   return (
     <div className="main-inner projects">
       {projects.length > 1 && (
@@ -67,8 +83,9 @@ export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, 
       {current && (
         <article className="project">
           <h2 className="title">{current.title}</h2>
-          {(current.talk_id !== null || current.lecture_claude_url) && (
+          {(current.talk_id !== null || current.lecture_claude_url || current.has_text) && (
             <div className="project-actions article-actions">
+              {current.has_text && <button onClick={() => setReading(true)}>Читать текст</button>}
               {current.lecture_claude_url && (
                 <a
                   href={current.lecture_claude_url}

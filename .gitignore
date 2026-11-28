@@ -22,3 +22,6 @@ data/sources/2.3 Problem/
 
 # the Gerstenhaber project: mock-ups and drafts that are not part of the project
 projects/gerstenhaber/scratch/
+
+# the linear algebra project: the lecture notes (Apontamentos) and the parallel text made from them stay local
+projects/algebra-linear/papers/

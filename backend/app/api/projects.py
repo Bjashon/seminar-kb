@@ -25,6 +25,10 @@ DOWNLOADABLE_SUFFIXES = {".tex", ".pdf", ".md", ".txt", ".py", ".bib", ".json"}
 PRIVATE_DIRS = {"papers", "scratch"}
 # The page itself, the course's data and the description of the file blocks.
 NOT_FOR_DOWNLOAD = {"project.md", "lecture.json", "files.json"}
+# A text the project page shows in full, under a button: a whole HTML document of its own, built
+# from the project's sources (algebra-linear: the parallel text RU | PT, made by
+# artifact/build_artifact.py --site -- the claude.ai copy without the lecturer and the card set).
+TEXT_PAGE = "text.html"
 
 
 def _read(slug_dir: Path) -> tuple[str, str]:
@@ -141,12 +145,22 @@ def get_project(slug: str, db: Session = Depends(get_db)) -> ProjectOut:
         talk_id=talk.id if talk else None,
         lecture_claude_url=claude_url if isinstance(claude_url, str) and claude_url.startswith("https://") else None,
         lecture_label=label if isinstance(label, str) and label.strip() else None,
+        has_text=(d / TEXT_PAGE).is_file(),
     )
 
 
 def _lecture_data(d: Path) -> dict:
     data_path = d / "lecture.json"
     return json.loads(data_path.read_text(encoding="utf-8")) if data_path.is_file() else {}
+
+
+@router.get("/{slug}/text")
+def text_page(slug: str) -> FileResponse:
+    target = _project_dir(slug) / TEXT_PAGE
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="No text")
+    # no-cache: after a redeploy the new text shows at once (the browser still asks with the ETag).
+    return FileResponse(str(target), media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/{slug}/files/{path:path}")

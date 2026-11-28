@@ -130,6 +130,8 @@ class ProjectOut(BaseModel):
     # "label" in lecture.json: set for a course that is not a lecture on a
     # paper (the link then says "Курс на claude.ai", not "Лекция …").
     lecture_label: str | None = None
+    # The project has a text the page shows in full (projects/<slug>/text.html, GET /projects/<slug>/text).
+    has_text: bool = False
 
 
 class UserCardIn(BaseModel):

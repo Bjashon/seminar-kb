@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="520" role="img" aria-label="Проекция P: вектор v раскладывается в сумму вектора из N(P) и вектора P(v) из Im(P)">
+  <defs>
+    <marker id="pj-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1d22"/>
+    </marker>
+    <marker id="pj-ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4f91"/>
+    </marker>
+  </defs>
+  <g font-family="CMU Serif, Times New Roman, serif" fill="#1b1d22">
+    <line x1="250" y1="170" x2="294" y2="270" stroke="#1b1d22" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <polygon points="60,215 400,215 490,135 150,135" fill="#e8eef8" stroke="#1d4f91" stroke-width="1.2"/>
+    <line x1="250" y1="170" x2="185" y2="22" stroke="#1b1d22" stroke-width="1.6"/>
+    <text x="176" y="20" font-size="17" text-anchor="end" font-style="italic">N(P) = E(0)</text>
+    <text x="74" y="236" font-size="17" font-style="italic" fill="#1d4f91">Im(P) = E(1)</text>
+    <line x1="352" y1="42" x2="398" y2="147" stroke="#5f6470" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="250" y1="170" x2="350" y2="46" stroke="#1b1d22" stroke-width="1.8" marker-end="url(#pj-ah)"/>
+    <line x1="250" y1="170" x2="394" y2="150" stroke="#1d4f91" stroke-width="1.8" marker-end="url(#pj-ahb)"/>
+    <circle cx="250" cy="170" r="3" fill="#1b1d22"/>
+    <text x="244" y="190" font-size="16" text-anchor="end">0</text>
+    <text x="360" y="44" font-size="19" font-style="italic">v</text>
+    <text x="404" y="166" font-size="19" font-style="italic" fill="#1d4f91">P(v)</text>
+    <text x="392" y="96" font-size="15" fill="#5f6470" font-style="italic">v − P(v) ∈ N(P)</text>
+  </g>
+</svg>

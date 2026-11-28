@@ -81,4 +81,5 @@ export const api = {
   sourceUrl: (episodeCode: string, document: string) => `${API_BASE}/sources/${episodeCode}/${document}`,
   projectFileUrl: (slug: string, path: string) =>
     `${API_BASE}/projects/${encodeURIComponent(slug)}/files/${path.split("/").map(encodeURIComponent).join("/")}`,
+  projectTextUrl: (slug: string) => `${API_BASE}/projects/${encodeURIComponent(slug)}/text`,
 };

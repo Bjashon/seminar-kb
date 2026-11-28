@@ -1,0 +1,267 @@
+{
+  "claude_url": "https://claude.ai/artifact/VGARzamVBp8NwksJ9GVtv7",
+  "quizzes": {
+    "m1": [
+      {
+        "q": "Какое подпространство инвариантно (invariante) для любого эндоморфизма $T\\colon V\\to V$?",
+        "qp": "Que subespaço é invariante para qualquer endomorfismo $T\\colon V\\to V$?",
+        "o": ["Любая прямая, проходящая через $0$", "Ядро $N(T)$", "Любое подпространство размерности $\\dim V-1$"],
+        "op": ["Qualquer reta que passa por $0$", "O núcleo $N(T)$", "Qualquer subespaço de dimensão $\\dim V-1$"],
+        "a": 1,
+        "e": "$T(N(T))=\\{0\\}\\subset N(T)$. Прямая $L(\\{v\\})$ инвариантна только тогда, когда $Tv=\\lambda v$; у поворота плоскости на $90^\\circ$ инвариантных прямых нет вовсе.",
+        "ep": "$T(N(T))=\\{0\\}\\subset N(T)$. Uma reta $L(\\{v\\})$ só é invariante quando $Tv=\\lambda v$; a rotação do plano de $90^\\circ$ não tem nenhuma reta invariante."
+      },
+      {
+        "q": "В примере 6.1 $T(x,y)=\\left(2x,\\frac y2\\right)$. Чему равно $T^n(x,y)$ при $n\\in\\mathbb Z$?",
+        "qp": "No Exemplo 6.1, $T(x,y)=\\left(2x,\\frac y2\\right)$. Quanto é $T^n(x,y)$ para $n\\in\\mathbb Z$?",
+        "o": ["$\\left(2nx,\\frac{y}{2n}\\right)$", "$\\left(2^nx,\\,2^ny\\right)$", "$\\left(2^nx,\\frac{y}{2^n}\\right)$"],
+        "op": ["$\\left(2nx,\\frac{y}{2n}\\right)$", "$\\left(2^nx,\\,2^ny\\right)$", "$\\left(2^nx,\\frac{y}{2^n}\\right)$"],
+        "a": 2,
+        "e": "Каждое применение $T$ умножает первую координату на $2$, вторую — на $\\frac12$: $T^n(x,y)=\\left(2^nx,\\,2^{-n}y\\right)$. Произведение координат $2^nx\\cdot2^{-n}y=xy$ не меняется, поэтому точки лежат на гиперболе $xy=x_0y_0$.",
+        "ep": "Cada aplicação de $T$ multiplica a primeira coordenada por $2$ e a segunda por $\\frac12$: $T^n(x,y)=\\left(2^nx,\\,2^{-n}y\\right)$. O produto das coordenadas $2^nx\\cdot2^{-n}y=xy$ não muda, pelo que os pontos estão na hipérbole $xy=x_0y_0$."
+      },
+      {
+        "q": "Марковская матрица (matriz de Markov) — это квадратная матрица, у которой",
+        "qp": "Uma matriz de Markov é uma matriz quadrada em que",
+        "o": ["все элементы неотрицательны и сумма элементов каждого столбца равна $1$", "все элементы неотрицательны и сумма элементов каждой строки равна $1$", "все элементы положительны и определитель равен $1$"],
+        "op": ["todas as entradas são não negativas e a soma das entradas de cada coluna é $1$", "todas as entradas são não negativas e a soma das entradas de cada linha é $1$", "todas as entradas são positivas e o determinante é $1$"],
+        "a": 0,
+        "e": "Элемент $p_{ij}$ — вероятность перейти из состояния $j$ в состояние $i$, так что столбец $j$ перечисляет, куда можно попасть из $j$; сумма этих вероятностей равна $1$. В примере 6.2: $0.97+0.03=1$ и $0.01+0.99=1$.",
+        "ep": "A entrada $p_{ij}$ é a probabilidade de passar do estado $j$ ao estado $i$, pelo que a coluna $j$ enumera para onde se pode ir a partir de $j$; a soma destas probabilidades é $1$. No Exemplo 6.2: $0.97+0.03=1$ e $0.01+0.99=1$."
+      },
+      {
+        "q": "$W$ — инвариантное подпространство $T$ и $v\\in W$. Что верно для циклического подпространства $L(\\{v,Tv,T^2v,\\dots\\})$?",
+        "qp": "$W$ é um subespaço invariante de $T$ e $v\\in W$. O que é verdade para o subespaço cíclico $L(\\{v,Tv,T^2v,\\dots\\})$?",
+        "o": ["Оно содержит $W$", "Оно содержится в $W$", "Оно совпадает с $V$"],
+        "op": ["Contém $W$", "Está contido em $W$", "Coincide com $V$"],
+        "a": 1,
+        "e": "$W$ инвариантно, поэтому $Tv\\in W$, затем $T^2v=T(Tv)\\in W$ и так далее; линейная оболочка векторов из подпространства $W$ лежит в $W$. Циклическое подпространство вектора $v$ — наименьшее инвариантное подпространство, содержащее $v$.",
+        "ep": "$W$ é invariante, logo $Tv\\in W$, depois $T^2v=T(Tv)\\in W$, e assim por diante; o espaço gerado por vetores do subespaço $W$ está contido em $W$. O subespaço cíclico de $v$ é o menor subespaço invariante que contém $v$."
+      },
+      {
+        "q": "$R$ — поворот $\\mathbb R^3$ на угол $\\alpha$ вокруг оси $z$, $\\sin\\alpha\\neq0$. Какое подпространство НЕ инвариантно?",
+        "qp": "$R$ é a rotação de $\\mathbb R^3$ de ângulo $\\alpha$ em torno do eixo $z$, $\\operatorname{sen}\\alpha\\neq0$. Que subespaço NÃO é invariante?",
+        "o": ["Плоскость $z=0$", "Ось $z$", "Плоскость $x=0$"],
+        "op": ["O plano $z=0$", "O eixo $z$", "O plano $x=0$"],
+        "a": 2,
+        "e": "Плоскость $x=0$ содержит $e_2=(0,1,0)$, а $R(e_2)=(-\\sin\\alpha,\\cos\\alpha,0)$: первая координата $-\\sin\\alpha\\neq0$, значит, $R(e_2)$ не лежит в этой плоскости. Ось $z$ и плоскость $z=0$ инвариантны (пример 6.5(i)).",
+        "ep": "O plano $x=0$ contém $e_2=(0,1,0)$ e $R(e_2)=(-\\operatorname{sen}\\alpha,\\cos\\alpha,0)$: a primeira coordenada $-\\operatorname{sen}\\alpha\\neq0$, logo $R(e_2)$ não está nesse plano. O eixo $z$ e o plano $z=0$ são invariantes (Exemplo 6.5(i))."
+      },
+      {
+        "q": "В первой фразе главы: «o espaço de chegada é o mesmo que o espaço de partida». Что такое espaço de chegada?",
+        "qp": "Na primeira frase do capítulo: «o espaço de chegada é o mesmo que o espaço de partida». O que é o espaço de chegada?",
+        "o": ["Пространство, в котором отображение принимает значения", "Пространство, на котором отображение задано", "Ядро отображения"],
+        "op": ["O espaço onde a aplicação toma valores", "O espaço onde a aplicação está definida", "O núcleo da aplicação"],
+        "a": 0,
+        "e": "chegada — «прибытие», partida — «отправление»: для $T\\colon V\\to W$ espaço de partida — это $V$ (откуда), espaço de chegada — $W$ (куда). У эндоморфизма оба равны $V$.",
+        "ep": "Para $T\\colon V\\to W$, o espaço de partida é $V$ (de onde se parte) e o espaço de chegada é $W$ (onde se chega). Num endomorfismo ambos são $V$."
+      }
+    ],
+    "m2": [
+      {
+        "q": "$V$ конечномерно, $A$ — матрица $T$ в некотором базисе. Число $\\lambda$ — собственное значение $T$ тогда и только тогда, когда",
+        "qp": "$V$ tem dimensão finita e $A$ é a matriz de $T$ numa base. O número $\\lambda$ é valor próprio de $T$ se e só se",
+        "o": ["$\\det(A-\\lambda I)\\neq0$", "$\\det(A-\\lambda I)=0$", "матрица $A-\\lambda I$ диагональна"],
+        "op": ["$\\det(A-\\lambda I)\\neq0$", "$\\det(A-\\lambda I)=0$", "a matriz $A-\\lambda I$ é diagonal"],
+        "a": 1,
+        "e": "$\\lambda$ — собственное значение $\\Leftrightarrow N(T-\\lambda\\,\\mathrm{Id})\\neq\\{0\\}\\Leftrightarrow A-\\lambda I$ необратима $\\Leftrightarrow\\det(A-\\lambda I)=0$.",
+        "ep": "$\\lambda$ é valor próprio $\\Leftrightarrow N(T-\\lambda\\,\\mathrm{Id})\\neq\\{0\\}\\Leftrightarrow A-\\lambda I$ não é invertível $\\Leftrightarrow\\det(A-\\lambda I)=0$."
+      },
+      {
+        "q": "Собственные значения $T(x,y)=(x+2y,\\,2x+y)$ (пример 6.9):",
+        "qp": "Valores próprios de $T(x,y)=(x+2y,\\,2x+y)$ (Exemplo 6.9):",
+        "o": ["$1$ и $2$", "$3$ и $1$", "$3$ и $-1$"],
+        "op": ["$1$ e $2$", "$3$ e $1$", "$3$ e $-1$"],
+        "a": 2,
+        "e": "$\\det\\begin{bmatrix}1-\\lambda&2\\\\2&1-\\lambda\\end{bmatrix}=(1-\\lambda)^2-4=0$, откуда $1-\\lambda=\\pm2$, то есть $\\lambda=-1$ или $\\lambda=3$. Собственные векторы: $(1,1)$ для $3$ и $(1,-1)$ для $-1$.",
+        "ep": "$\\det\\begin{bmatrix}1-\\lambda&2\\\\2&1-\\lambda\\end{bmatrix}=(1-\\lambda)^2-4=0$, donde $1-\\lambda=\\pm2$, isto é, $\\lambda=-1$ ou $\\lambda=3$. Vetores próprios: $(1,1)$ para $3$ e $(1,-1)$ para $-1$."
+      },
+      {
+        "q": "В примере 6.12 какова геометрическая кратность (multiplicidade geométrica) собственного значения $2$?",
+        "qp": "No Exemplo 6.12, qual é a multiplicidade geométrica do valor próprio $2$?",
+        "o": ["$1$", "$2$", "$3$"],
+        "op": ["$1$", "$2$", "$3$"],
+        "a": 1,
+        "e": "$(A-2I)v=0\\Leftrightarrow b=a+c$, так что $E(2)=\\{(a,a+c,c)\\}=L(\\{(1,1,0),(0,1,1)\\})$, $\\dim E(2)=2$. Вместе с $E(4)=L(\\{(1,0,1)\\})$ получается $\\mathbb R^3=E(2)\\oplus E(4)$.",
+        "ep": "$(A-2I)v=0\\Leftrightarrow b=a+c$, pelo que $E(2)=\\{(a,a+c,c)\\}=L(\\{(1,1,0),(0,1,1)\\})$ e $\\dim E(2)=2$. Juntamente com $E(4)=L(\\{(1,0,1)\\})$ obtém-se $\\mathbb R^3=E(2)\\oplus E(4)$."
+      },
+      {
+        "q": "Диагонализуема ли матрица $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$?",
+        "qp": "A matriz $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ é diagonalizável?",
+        "o": ["Нет: собственное значение одно, $\\lambda=1$, и $\\dim E(1)=1<2$", "Да: её собственные значения $1$ и $1$", "Нет: у неё нет собственных значений"],
+        "op": ["Não: há um só valor próprio, $\\lambda=1$, e $\\dim E(1)=1<2$", "Sim: os seus valores próprios são $1$ e $1$", "Não: não tem valores próprios"],
+        "a": 0,
+        "e": "$A-I=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$ имеет ранг $1$, поэтому $\\dim E(1)=2-1=1$, и базиса из собственных векторов нет. Иначе: диагонализуемая матрица с единственным собственным значением $1$ равна $SIS^{-1}=I$.",
+        "ep": "$A-I=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$ tem característica $1$, pelo que $\\dim E(1)=2-1=1$ e não existe uma base de vetores próprios. Outra maneira de ver: uma matriz diagonalizável cujo único valor próprio é $1$ é igual a $SIS^{-1}=I$."
+      },
+      {
+        "q": "$A=SDS^{-1}$, $D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$. Чем являются столбцы $S$?",
+        "qp": "$A=SDS^{-1}$ com $D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)$. O que são as colunas de $S$?",
+        "o": ["Собственными векторами $A^{T}$", "Базисом ядра $A$", "Собственными векторами $A$: $i$-й столбец отвечает $\\lambda_i$"],
+        "op": ["Vetores próprios de $A^{T}$", "Uma base do núcleo de $A$", "Vetores próprios de $A$: a $i$-ésima coluna corresponde a $\\lambda_i$"],
+        "a": 2,
+        "e": "Умножим $A=SDS^{-1}$ справа на $S$: $AS=SD$. Сравним $i$-е столбцы: $As_i=\\lambda_is_i$, где $s_i$ — $i$-й столбец $S$. Столбцы $S$ линейно независимы, так как $S$ обратима.",
+        "ep": "Multiplicando $A=SDS^{-1}$ à direita por $S$: $AS=SD$. Comparando as $i$-ésimas colunas: $As_i=\\lambda_is_i$, onde $s_i$ é a $i$-ésima coluna de $S$. As colunas de $S$ são linearmente independentes porque $S$ é invertível."
+      },
+      {
+        "q": "$P\\colon\\mathbb R^3\\to\\mathbb R^3$ — проекция ($P^2=P$), $\\dim\\operatorname{Im}(P)=2$. Что верно?",
+        "qp": "$P\\colon\\mathbb R^3\\to\\mathbb R^3$ é uma projeção ($P^2=P$) com $\\dim\\operatorname{Im}(P)=2$. O que é verdade?",
+        "o": ["Собственные значения $0$ и $1$, геометрические кратности $2$ и $1$", "Собственные значения $0$ и $1$, геометрические кратности $1$ и $2$; $P$ диагонализуема", "Единственное собственное значение $1$"],
+        "op": ["Valores próprios $0$ e $1$, multiplicidades geométricas $2$ e $1$", "Valores próprios $0$ e $1$, multiplicidades geométricas $1$ e $2$; $P$ é diagonalizável", "Um único valor próprio, $1$"],
+        "a": 1,
+        "e": "$\\mathbb R^3=N(P)\\oplus\\operatorname{Im}(P)=E(0)\\oplus E(1)$ (пример 6.13): $\\dim E(1)=\\dim\\operatorname{Im}(P)=2$, $\\dim E(0)=3-2=1$. Базис из собственных векторов составляется из базисов $E(0)$ и $E(1)$.",
+        "ep": "$\\mathbb R^3=N(P)\\oplus\\operatorname{Im}(P)=E(0)\\oplus E(1)$ (Exemplo 6.13): $\\dim E(1)=\\dim\\operatorname{Im}(P)=2$ e $\\dim E(0)=3-2=1$. Uma base de vetores próprios obtém-se juntando bases de $E(0)$ e de $E(1)$."
+      },
+      {
+        "q": "Что в конспекте называется característica матрицы?",
+        "qp": "O que se chama, nos apontamentos, a característica de uma matriz?",
+        "o": ["Ранг", "Характеристический многочлен", "След"],
+        "op": ["O número máximo de colunas linearmente independentes (em russo, «ранг»)", "O polinómio característico", "O traço"],
+        "a": 0,
+        "e": "Ложный друг: в португальской традиции característica — ранг, размерность образа (в примере 6.13 «característica de $P$» — это $\\dim\\operatorname{Im}(P)$). Характеристический многочлен — polinómio característico, след — traço.",
+        "ep": "Falso amigo para quem lê em russo: em Portugal a característica de uma matriz é a dimensão do espaço das colunas, isto é, da imagem (no Exemplo 6.13, a «característica de $P$» é $\\dim\\operatorname{Im}(P)$). O polinómio característico e o traço são outras coisas."
+      }
+    ],
+    "m3": [
+      {
+        "q": "Почему у любого эндоморфизма ненулевого конечномерного комплексного пространства есть собственное значение?",
+        "qp": "Porque é que qualquer endomorfismo de um espaço vetorial complexo não nulo de dimensão finita tem um valor próprio?",
+        "o": ["Любая комплексная матрица диагонализуема", "Многочлен $\\det(A-\\lambda I)$ степени $n\\ge1$ имеет комплексный корень по основной теореме алгебры", "Определитель комплексной матрицы не равен нулю"],
+        "op": ["Qualquer matriz complexa é diagonalizável", "O polinómio $\\det(A-\\lambda I)$, de grau $n\\ge1$, tem uma raiz complexa pelo Teorema Fundamental da Álgebra", "O determinante de uma matriz complexa não é nulo"],
+        "a": 1,
+        "e": "$\\det(A-\\lambda I)$ — многочлен со старшим членом $(-1)^n\\lambda^n$, так что он не константа; по основной теореме алгебры у него есть корень $\\lambda_0\\in\\mathbb C$, и $\\lambda_0$ — собственное значение (теорема 6.18). Диагонализуемы не все матрицы: пример — $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.",
+        "ep": "$\\det(A-\\lambda I)$ é um polinómio cujo termo de maior grau é $(-1)^n\\lambda^n$, logo não é constante; pelo Teorema Fundamental da Álgebra tem uma raiz $\\lambda_0\\in\\mathbb C$, e $\\lambda_0$ é valor próprio (Teorema 6.18). Nem todas as matrizes são diagonalizáveis: por exemplo, $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$."
+      },
+      {
+        "q": "Собственные значения матрицы поворота $R_\\alpha=\\begin{bmatrix}\\cos\\alpha&-\\sin\\alpha\\\\\\sin\\alpha&\\cos\\alpha\\end{bmatrix}$ как комплексной матрицы, $\\sin\\alpha\\neq0$:",
+        "qp": "Valores próprios da matriz de rotação $R_\\alpha=\\begin{bmatrix}\\cos\\alpha&-\\operatorname{sen}\\alpha\\\\\\operatorname{sen}\\alpha&\\cos\\alpha\\end{bmatrix}$ como matriz complexa, $\\operatorname{sen}\\alpha\\neq0$:",
+        "o": ["$\\pm1$", "$\\cos\\alpha$ и $\\sin\\alpha$", "$\\cos\\alpha\\pm i\\sin\\alpha$"],
+        "op": ["$\\pm1$", "$\\cos\\alpha$ e $\\operatorname{sen}\\alpha$", "$\\cos\\alpha\\pm i\\operatorname{sen}\\alpha$"],
+        "a": 2,
+        "e": "$\\det(R_\\alpha-\\lambda I)=(\\cos\\alpha-\\lambda)^2+\\sin^2\\alpha=0\\Leftrightarrow\\cos\\alpha-\\lambda=\\pm i\\sin\\alpha\\Leftrightarrow\\lambda=\\cos\\alpha\\mp i\\sin\\alpha$. Вещественных корней нет, поэтому над $\\mathbb R$ собственных векторов нет (пример 6.14).",
+        "ep": "$\\det(R_\\alpha-\\lambda I)=(\\cos\\alpha-\\lambda)^2+\\operatorname{sen}^2\\alpha=0\\Leftrightarrow\\cos\\alpha-\\lambda=\\pm i\\operatorname{sen}\\alpha\\Leftrightarrow\\lambda=\\cos\\alpha\\mp i\\operatorname{sen}\\alpha$. Não há raízes reais, pelo que sobre $\\mathbb R$ não há vetores próprios (Exemplo 6.14)."
+      },
+      {
+        "q": "Чему равен свободный член характеристического многочлена $p(\\lambda)=\\det(T-\\lambda\\,\\mathrm{Id})$?",
+        "qp": "Qual é o termo constante do polinómio característico $p(\\lambda)=\\det(T-\\lambda\\,\\mathrm{Id})$?",
+        "o": ["$\\det T$", "$\\operatorname{tr}T$", "$(-1)^n$"],
+        "op": ["$\\det T$", "$\\operatorname{tr}T$", "$(-1)^n$"],
+        "a": 0,
+        "e": "Свободный член — это $p(0)=\\det(T-0\\cdot\\mathrm{Id})=\\det T$. А $(-1)^n$ — коэффициент при $\\lambda^n$.",
+        "ep": "O termo constante é $p(0)=\\det(T-0\\cdot\\mathrm{Id})=\\det T$. Já $(-1)^n$ é o coeficiente de $\\lambda^n$."
+      },
+      {
+        "q": "Почему $\\det(A_{T,B,B})$ не зависит от выбора базиса $B$?",
+        "qp": "Porque é que $\\det(A_{T,B,B})$ não depende da escolha da base $B$?",
+        "o": ["Матрица $T$ во всех базисах одна и та же", "У любой матрицы перехода $\\det S=1$", "$A_{T,B',B'}=SA_{T,B,B}S^{-1}$ и $\\det(SAS^{-1})=\\det S\\cdot\\det A\\cdot\\frac1{\\det S}=\\det A$"],
+        "op": ["A matriz de $T$ é a mesma em todas as bases", "Qualquer matriz de mudança de base tem $\\det S=1$", "$A_{T,B',B'}=SA_{T,B,B}S^{-1}$ e $\\det(SAS^{-1})=\\det S\\cdot\\det A\\cdot\\frac1{\\det S}=\\det A$"],
+        "a": 2,
+        "e": "Матрицы одного эндоморфизма в разных базисах подобны: $A_{T,B',B'}=SA_{T,B,B}S^{-1}$, где $S=S_{B\\to B'}$. Определитель мультипликативен, а $\\det S^{-1}=\\frac1{\\det S}$.",
+        "ep": "As matrizes de um mesmo endomorfismo em bases diferentes são semelhantes: $A_{T,B',B'}=SA_{T,B,B}S^{-1}$, onde $S=S_{B\\to B'}$. O determinante é multiplicativo e $\\det S^{-1}=\\frac1{\\det S}$."
+      },
+      {
+        "q": "$A$ — вещественная матрица, $Av=\\lambda v$, $\\lambda\\notin\\mathbb R$. Что верно для $\\bar v$ (покоординатное сопряжение)?",
+        "qp": "$A$ é uma matriz real e $Av=\\lambda v$ com $\\lambda\\notin\\mathbb R$. O que é verdade para $\\bar v$ (o conjugado coordenada a coordenada)?",
+        "o": ["$A\\bar v=\\lambda\\bar v$", "$A\\bar v=\\bar\\lambda\\bar v$", "$\\bar v=v$"],
+        "op": ["$A\\bar v=\\lambda\\bar v$", "$A\\bar v=\\bar\\lambda\\bar v$", "$\\bar v=v$"],
+        "a": 1,
+        "e": "Сопряжение сохраняет суммы и произведения, и $\\bar A=A$: $A\\bar v=\\overline{Av}=\\overline{\\lambda v}=\\bar\\lambda\\bar v$ (замечание 6.20). Поэтому невещественные собственные значения вещественной матрицы идут сопряжёнными парами.",
+        "ep": "A conjugação preserva somas e produtos e $\\bar A=A$: $A\\bar v=\\overline{Av}=\\overline{\\lambda v}=\\bar\\lambda\\bar v$ (Observação 6.20). Por isso os valores próprios não reais de uma matriz real aparecem em pares conjugados."
+      },
+      {
+        "q": "$(T^2-2T-3\\,\\mathrm{Id})v=0$, и векторы $v$, $Tv$ линейно независимы (как в примере 6.21). Чем является вектор $(T+\\mathrm{Id})v$?",
+        "qp": "$(T^2-2T-3\\,\\mathrm{Id})v=0$ e os vetores $v$, $Tv$ são linearmente independentes (como no Exemplo 6.21). O que é o vetor $(T+\\mathrm{Id})v$?",
+        "o": ["Нулевым вектором", "Собственным вектором с собственным значением $-1$", "Собственным вектором с собственным значением $3$"],
+        "op": ["O vetor nulo", "Um vetor próprio com valor próprio $-1$", "Um vetor próprio com valor próprio $3$"],
+        "a": 2,
+        "e": "$x^2-2x-3=(x-3)(x+1)$, поэтому $(T-3\\,\\mathrm{Id})\\big((T+\\mathrm{Id})v\\big)=0$. Вектор $(T+\\mathrm{Id})v=Tv+v$ не равен нулю, так как $v$ и $Tv$ независимы. Значит, $T\\big((T+\\mathrm{Id})v\\big)=3\\,(T+\\mathrm{Id})v$. В примере 6.21: $(T+\\mathrm{Id})(1,0)=(2,2)$.",
+        "ep": "$x^2-2x-3=(x-3)(x+1)$, pelo que $(T-3\\,\\mathrm{Id})\\big((T+\\mathrm{Id})v\\big)=0$. O vetor $(T+\\mathrm{Id})v=Tv+v$ não é nulo porque $v$ e $Tv$ são independentes. Logo $T\\big((T+\\mathrm{Id})v\\big)=3\\,(T+\\mathrm{Id})v$. No Exemplo 6.21: $(T+\\mathrm{Id})(1,0)=(2,2)$."
+      }
+    ],
+    "m4": [
+      {
+        "q": "Почему у марковской матрицы $A$ обязательно есть собственное значение $1$?",
+        "qp": "Porque é que uma matriz de Markov $A$ tem necessariamente o valor próprio $1$?",
+        "o": ["Потому что $\\det A=1$", "Потому что все элементы $A$ неотрицательны", "$(1,\\dots,1)$ — собственный вектор $A^{T}$ с собственным значением $1$, а собственные значения $A$ и $A^{T}$ совпадают"],
+        "op": ["Porque $\\det A=1$", "Porque todas as entradas de $A$ são não negativas", "$(1,\\dots,1)$ é vetor próprio de $A^{T}$ com valor próprio $1$, e os valores próprios de $A$ e de $A^{T}$ coincidem"],
+        "a": 2,
+        "e": "Сумма элементов каждого столбца $A$ равна $1$, то есть $A^{T}(1,\\dots,1)=(1,\\dots,1)$. Ранги $A-\\lambda I$ и $(A-\\lambda I)^{T}=A^{T}-\\lambda I$ равны, поэтому $1$ — собственное значение и для $A$.",
+        "ep": "A soma das entradas de cada coluna de $A$ é $1$, isto é, $A^{T}(1,\\dots,1)=(1,\\dots,1)$. As características de $A-\\lambda I$ e de $(A-\\lambda I)^{T}=A^{T}-\\lambda I$ são iguais, pelo que $1$ também é valor próprio de $A$."
+      },
+      {
+        "q": "Элемент $ij$ матрицы перехода в PageRank равен",
+        "qp": "A entrada $ij$ da matriz do PageRank é",
+        "o": ["$\\ell(i,j)/\\ell(i)$", "$\\ell(j,i)/\\ell(j)$ — доля ссылок со страницы $j$, ведущих на страницу $i$", "$1/\\ell(i)$"],
+        "op": ["$\\ell(i,j)/\\ell(i)$", "$\\ell(j,i)/\\ell(j)$ — a fração das ligações da página $j$ que levam à página $i$", "$1/\\ell(i)$"],
+        "a": 1,
+        "e": "Пользователь на странице $j$ щёлкает по случайной ссылке; из $\\ell(j)$ ссылок страницы $j$ на страницу $i$ ведут $\\ell(j,i)$. Поэтому столбец $j$ в сумме даёт $1$.",
+        "ep": "Uma internauta na página $j$ carrega numa ligação ao acaso; das $\\ell(j)$ ligações da página $j$, $\\ell(j,i)$ levam à página $i$. Por isso a soma da coluna $j$ é $1$."
+      },
+      {
+        "q": "PageRank трёх страниц из §6.28 равен $(0.3,\\,0.4,\\,0.3)$. Что означает число $0.4$?",
+        "qp": "O PageRank das três páginas do §6.28 é $(0.3,\\,0.4,\\,0.3)$. O que significa o número $0.4$?",
+        "o": ["Долю времени, которую случайный пользователь проводит на странице $2$", "Вероятность перейти со страницы $2$ на страницу $1$", "Долю всех ссылок, ведущих на страницу $2$"],
+        "op": ["A fração do tempo que uma internauta ao acaso passa na página $2$", "A probabilidade de passar da página $2$ para a página $1$", "A fração de todas as ligações que levam à página $2$"],
+        "a": 0,
+        "e": "Предельное состояние $\\lim_k A^kp$ — единственный собственный вектор для $1$ с неотрицательными координатами и суммой $1$; его $i$-я координата — доля времени на странице $i$. Здесь $v$ пропорционален $\\left(\\frac34,1,\\frac34\\right)$, после нормировки $(0.3,0.4,0.3)$.",
+        "ep": "O estado limite $\\lim_k A^kp$ é o único vetor próprio de $1$ com coordenadas não negativas e soma $1$; a sua $i$-ésima coordenada é a fração do tempo passado na página $i$. Aqui $v$ é proporcional a $\\left(\\frac34,1,\\frac34\\right)$, e a normalização dá $(0.3,0.4,0.3)$."
+      },
+      {
+        "q": "Как найти PageRank, зная матрицу перехода $A$?",
+        "qp": "Como se calcula o PageRank conhecendo a matriz $A$?",
+        "o": ["Найти $\\det A$ и разделить на него столбцы", "Решить $(A-I)v=0$ и нормировать решение так, чтобы сумма координат была $1$", "Найти собственный вектор $A$ с наибольшей первой координатой"],
+        "op": ["Calcular $\\det A$ e dividir as colunas por ele", "Resolver $(A-I)v=0$ e normalizar a solução de modo que a soma das coordenadas seja $1$", "Encontrar o vetor próprio de $A$ com a maior primeira coordenada"],
+        "a": 1,
+        "e": "PageRank — собственный вектор с собственным значением $1$: $Av=v\\Leftrightarrow(A-I)v=0$. В §6.28 получилось $a=\\frac34b$, $c=\\frac34b$; нормировка даёт $(0.3,0.4,0.3)$.",
+        "ep": "O PageRank é um vetor próprio de valor próprio $1$: $Av=v\\Leftrightarrow(A-I)v=0$. No §6.28 obteve-se $a=\\frac34b$, $c=\\frac34b$; a normalização dá $(0.3,0.4,0.3)$."
+      }
+    ],
+    "m5": [
+      {
+        "q": "Обобщённое собственное подпространство (espaço próprio generalizado) $E^g(\\lambda)$ — это",
+        "qp": "O espaço próprio generalizado $E^g(\\lambda)$ é",
+        "o": ["$N(T-\\lambda)$", "$\\{v\\in V:\\ (T-\\lambda)^kv=0\\ \\text{для некоторого}\\ k\\}$", "$\\operatorname{Im}(T-\\lambda)$"],
+        "op": ["$N(T-\\lambda)$", "$\\{v\\in V:\\ (T-\\lambda)^kv=0\\ \\text{para algum}\\ k\\}$", "$\\operatorname{Im}(T-\\lambda)$"],
+        "a": 1,
+        "e": "Определение 6.32. Всегда $E(\\lambda)=N(T-\\lambda)\\subset E^g(\\lambda)$; при конечной размерности $E^g(\\lambda)=N((T-\\lambda)^n)$ для одного достаточно большого $n$ (лемма 6.35).",
+        "ep": "Definição 6.32. Tem-se sempre $E(\\lambda)=N(T-\\lambda)\\subset E^g(\\lambda)$; em dimensão finita, $E^g(\\lambda)=N((T-\\lambda)^n)$ com um mesmo $n$ suficientemente grande para todos os vetores (Lema 6.35)."
+      },
+      {
+        "q": "Для сдвига $A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ кратности собственного значения $1$:",
+        "qp": "Para o deslizamento $A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$, as multiplicidades do valor próprio $1$ são:",
+        "o": ["Алгебраическая $2$, геометрическая $1$", "Обе равны $2$", "Обе равны $1$"],
+        "op": ["Algébrica $2$, geométrica $1$", "Ambas iguais a $2$", "Ambas iguais a $1$"],
+        "a": 0,
+        "e": "$(A-I)^2=0$, поэтому $E^g(1)=\\mathbb C^2$ и алгебраическая кратность $2$; $E(1)=L(\\{(1,0)\\})$, геометрическая кратность $1$ (пример 6.33).",
+        "ep": "$(A-I)^2=0$, pelo que $E^g(1)=\\mathbb C^2$ e a multiplicidade algébrica é $2$; $E(1)=L(\\{(1,0)\\})$ e a multiplicidade geométrica é $1$ (Exemplo 6.33)."
+      },
+      {
+        "q": "Чему равна алгебраическая кратность $\\dim E^g(\\lambda_i)$ по предложению 6.57(a)?",
+        "qp": "Pela Proposição 6.57(a), a multiplicidade algébrica $\\dim E^g(\\lambda_i)$ é igual",
+        "o": ["$\\dim N(T-\\lambda_i)$", "Числу различных собственных значений", "Кратности $\\lambda_i$ как корня характеристического многочлена"],
+        "op": ["a $\\dim N(T-\\lambda_i)$", "ao número de valores próprios distintos", "à multiplicidade de $\\lambda_i$ como raiz do polinómio característico"],
+        "a": 2,
+        "e": "Наибольшее $m$, при котором $(\\lambda-\\lambda_i)^m$ делит $p(\\lambda)$, равно $\\dim E^g(\\lambda_i)$. Поэтому в задачах алгебраическую кратность читают по разложению характеристического многочлена.",
+        "ep": "O maior $m$ tal que $(\\lambda-\\lambda_i)^m$ divide $p(\\lambda)$ é $\\dim E^g(\\lambda_i)$. Por isso, nos exercícios, a multiplicidade algébrica lê-se na fatorização do polinómio característico."
+      },
+      {
+        "q": "В примере 6.34 характеристический многочлен равен $-(\\lambda-1)(\\lambda-2)^2$, а $\\dim E(1)=\\dim E(2)=1$. Диагонализуема ли $A$?",
+        "qp": "No Exemplo 6.34 o polinómio característico é $-(\\lambda-1)(\\lambda-2)^2$ e $\\dim E(1)=\\dim E(2)=1$. $A$ é diagonalizável?",
+        "o": ["Да: собственные значения $1$ и $2$ различны", "Нет: сумма геометрических кратностей $1+1=2<3$", "Да: сумма алгебраических кратностей $1+2=3$"],
+        "op": ["Sim: os valores próprios $1$ e $2$ são distintos", "Não: a soma das multiplicidades geométricas é $1+1=2<3$", "Sim: a soma das multiplicidades algébricas é $1+2=3$"],
+        "a": 1,
+        "e": "$T$ диагонализуем тогда и только тогда, когда сумма геометрических кратностей равна $\\dim V$ (упражнение 13(b)). Здесь у $2$ алгебраическая кратность $2$, а геометрическая $1$.",
+        "ep": "$T$ é diagonalizável se e só se a soma das multiplicidades geométricas é $\\dim V$ (Exercício 13(b)). Aqui o valor próprio $2$ tem multiplicidade algébrica $2$ e geométrica $1$."
+      },
+      {
+        "q": "Известно, что $N((A-I)^2)=N(A-I)$. Что отсюда следует?",
+        "qp": "Sabe-se que $N((A-I)^2)=N(A-I)$. O que se conclui?",
+        "o": ["$N((A-I)^k)=N(A-I)$ для всех $k\\ge1$, то есть $E^g(1)=E(1)$", "$(A-I)^2=A-I$", "$A=I$"],
+        "op": ["$N((A-I)^k)=N(A-I)$ para todo $k\\ge1$, isto é, $E^g(1)=E(1)$", "$(A-I)^2=A-I$", "$A=I$"],
+        "a": 0,
+        "e": "Если $(A-I)^{k+1}v=0$, то $(A-I)^{k-1}v\\in N((A-I)^2)=N(A-I)$, то есть $(A-I)^kv=0$; по индукции все ядра равны $N(A-I)$. Так в примере 6.34 сразу видно, что обобщённые собственные векторы для $1$ — это собственные.",
+        "ep": "Se $(A-I)^{k+1}v=0$, então $(A-I)^{k-1}v\\in N((A-I)^2)=N(A-I)$, isto é, $(A-I)^kv=0$; por indução todos os núcleos são iguais a $N(A-I)$. É assim que no Exemplo 6.34 se vê de imediato que os vetores próprios generalizados de $1$ são vetores próprios."
+      }
+    ]
+  }
+}
