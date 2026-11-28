@@ -9,8 +9,9 @@ import { ProjectsPage } from "./ProjectsPage";
 import { ImportCards } from "./ImportCards";
 import { SourcePanel } from "./SourcePanel";
 import { installExternalLinkMenu } from "./externalLinks";
+import { HOME, parseRoute, routeHash, type Mode, type Route } from "./route";
 
-type Mode = "reader" | "index" | "trainer" | "projects";
+const TAB_TITLES: Record<Mode, string> = { reader: "Дашборд", index: "Указатель", trainer: "Тренажёр", projects: "Статьи" };
 
 // New-card spawn positions cycle through a small grid anchored near the
 // canvas origin, instead of drifting indefinitely (fromNode.x + 470 forever,
@@ -50,7 +51,39 @@ function briefDetail(slug: string, brief: NonNullable<Board["brief"]>): EntityDe
 export default function App() {
   const [entities, setEntities] = useState<EntitySummary[]>([]);
   const [details, setDetails] = useState<Record<string, EntityDetail>>({});
-  const [mode, setMode] = useState<Mode>("reader");
+  // The tab (and in «Статьи» the project and its text) is the address after "#" (route.ts):
+  // every move writes it, and Back / Forward or a pasted link set the page from it.
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash) ?? HOME);
+  const mode = route.mode;
+  const navigate = useCallback((r: Route, replace = false) => {
+    const hash = routeHash(r);
+    if (window.location.hash !== hash) {
+      if (replace) window.history.replaceState(null, "", hash);
+      else window.history.pushState(null, "", hash);
+    }
+    setRoute(r);
+  }, []);
+  const setMode = useCallback((m: Mode) => navigate({ mode: m, project: null, text: false }), [navigate]);
+  useEffect(() => {
+    const follow = () => {
+      const r = parseRoute(window.location.hash);
+      if (r) setRoute(r);
+    };
+    window.addEventListener("popstate", follow);
+    window.addEventListener("hashchange", follow);
+    return () => {
+      window.removeEventListener("popstate", follow);
+      window.removeEventListener("hashchange", follow);
+    };
+  }, []);
+  // The tab's name in the browser's title (bookmarks, history); «Статьи» names the project itself.
+  useEffect(() => {
+    if (mode !== "projects") document.title = `${TAB_TITLES[mode]} — Seminar KB`;
+  }, [mode]);
+  const navigateProject = useCallback(
+    (p: { project: string; text: boolean }, replace = false) => navigate({ mode: "projects", ...p }, replace),
+    [navigate]
+  );
   const [nodes, setNodes] = useState<CanvasNode[]>([]);
   const [edges, setEdges] = useState<CanvasEdge[]>([]);
   const [sourceSlug, setSourceSlug] = useState<string | null>(null);
@@ -62,7 +95,7 @@ export default function App() {
   const openTrainer = useCallback((talkId: number | null) => {
     setTrainerRequest((prev) => ({ talkId, seq: (prev?.seq ?? 0) + 1 }));
     setMode("trainer");
-  }, []);
+  }, [setMode]);
 
   const reloadEntities = useCallback(() => {
     api.listEntities().then(setEntities);
@@ -159,7 +192,7 @@ export default function App() {
         setMode("reader");
       });
     },
-    [ensureDetail]
+    [ensureDetail, setMode]
   );
   const closeNode = useCallback((slug: string) => {
     setNodes((prev) => prev.filter((n) => n.slug !== slug));
@@ -271,7 +304,7 @@ export default function App() {
       gotoFromCard(null, slug);
       setMode("reader");
     },
-    [gotoFromCard]
+    [gotoFromCard, setMode]
   );
 
   const openFromTrainer = useCallback(
@@ -279,7 +312,7 @@ export default function App() {
       gotoFromCard(null, slug);
       setMode("reader");
     },
-    [gotoFromCard]
+    [gotoFromCard, setMode]
   );
 
   const openSourceFromIndex = useCallback(
@@ -363,6 +396,9 @@ export default function App() {
               onOpenBoard={openBoard}
               onOpenTrainer={openTrainer}
               onImportCards={() => setImporting({ code: null })}
+              route={route}
+              active={mode === "projects"}
+              onNavigate={navigateProject}
             />
           </div>
         </main>

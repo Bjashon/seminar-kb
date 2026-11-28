@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { EntitySummary, Project, ProjectSummary } from "./types";
 import { api } from "./api";
 import { mdBody } from "./markdown";
+import type { Route } from "./route";
 import { useTypesetHtml } from "./useTypesetHtml";
 
 interface Props {
@@ -11,6 +12,12 @@ interface Props {
   onOpenTrainer: (talkId: number) => void;
   /** Paste the code a course on claude.ai gives for the cards made there. */
   onImportCards: () => void;
+  /** The site's address (route.ts): which project, and its page or its text. */
+  route: Route;
+  /** «Статьи» is the open tab: only then the address speaks for this page. */
+  active: boolean;
+  /** Go to a project (its text with text: true); replace: without a new step in the browser's history. */
+  onNavigate: (p: { project: string; text: boolean }, replace?: boolean) => void;
 }
 
 function formatSize(bytes: number): string {
@@ -28,18 +35,53 @@ function formatSize(bytes: number): string {
  *  in lecture.json). A project with a text of its own (projects/<slug>/text.html,
  *  the parallel text of algebra-linear) shows it under «Читать текст», over the
  *  whole pane, in a frame: it is a whole page with its own script. */
-export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, onImportCards }: Props) {
+export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, onImportCards, route, active, onNavigate }: Props) {
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null);
   const [current, setCurrent] = useState<Project | null>(null);
-  const [reading, setReading] = useState(false);
+  // What the tab shows. While it is open, the address decides; while another tab is open, it
+  // stays as it was (the text keeps its frame and its place), and «Статьи» comes back to it.
+  const [shown, setShown] = useState<{ project: string | null; text: boolean }>({ project: null, text: false });
 
   useEffect(() => {
-    api.listProjects().then((list) => {
-      setProjects(list);
-      if (list.length && !current) api.getProject(list[0].slug).then(setCurrent);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    api.listProjects().then(setProjects);
   }, []);
+
+  useEffect(() => {
+    if (!projects) return;
+    const known = (slug: string | null) => slug !== null && projects.some((p) => p.slug === slug);
+    if (!active) {
+      if (!shown.project && projects.length) setShown({ project: projects[0].slug, text: false });
+      return;
+    }
+    if (known(route.project)) {
+      setShown({ project: route.project, text: route.text });
+      return;
+    }
+    // «Статьи» without a project, or a project that is not there: what was shown, or the first one,
+    // written into the address in place of what is there.
+    const keep = known(shown.project);
+    const slug = keep ? shown.project : projects[0]?.slug;
+    if (slug) onNavigate({ project: slug, text: keep && shown.text }, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projects, active, route.project, route.text]);
+
+  useEffect(() => {
+    if (!shown.project || current?.slug === shown.project) return;
+    let stale = false;
+    api.getProject(shown.project).then((p) => {
+      if (!stale) setCurrent(p);
+    });
+    return () => {
+      stale = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown.project]);
+
+  const reading = !!current && current.slug === shown.project && current.has_text && shown.text;
+
+  useEffect(() => {
+    if (active && current) document.title = `${current.title}${reading ? ": текст" : ""} — Seminar KB`;
+  }, [active, current, reading]);
 
   const html = current ? mdBody(current.body_md, "ru", allEntities) : "";
   const body = useTypesetHtml(html);
@@ -56,12 +98,12 @@ export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, 
   // file is for (the project's files.json, see _file_groups on the server).
   const fileGroups = current ? current.file_groups : [];
 
-  if (current && current.has_text && reading) {
+  if (current && reading) {
     const url = api.projectTextUrl(current.slug);
     return (
       <div className="project-reader">
         <div className="project-reader-bar article-actions">
-          <button onClick={() => setReading(false)}>← {current.title}</button>
+          <button onClick={() => onNavigate({ project: current.slug, text: false })}>← {current.title}</button>
           <a href={url} target="_blank" rel="noopener noreferrer">В новой вкладке ↗</a>
         </div>
         <iframe src={url} title={current.title} />
@@ -74,7 +116,7 @@ export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, 
       {projects.length > 1 && (
         <div className="lang-switch project-switch">
           {projects.map((p) => (
-            <button key={p.slug} aria-selected={current?.slug === p.slug} onClick={() => api.getProject(p.slug).then(setCurrent)}>
+            <button key={p.slug} aria-selected={current?.slug === p.slug} onClick={() => onNavigate({ project: p.slug, text: false })}>
               {p.title}
             </button>
           ))}
@@ -85,7 +127,7 @@ export function ProjectsPage({ allEntities, onOpen, onOpenBoard, onOpenTrainer, 
           <h2 className="title">{current.title}</h2>
           {(current.talk_id !== null || current.lecture_claude_url || current.has_text) && (
             <div className="project-actions article-actions">
-              {current.has_text && <button onClick={() => setReading(true)}>Читать текст</button>}
+              {current.has_text && <button onClick={() => onNavigate({ project: current.slug, text: true })}>Читать текст</button>}
               {current.lecture_claude_url && (
                 <a
                   href={current.lecture_claude_url}

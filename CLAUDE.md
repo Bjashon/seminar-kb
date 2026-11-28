@@ -8,6 +8,7 @@
 
 - `backend/` — FastAPI + SQLAlchemy + Alembic. Локально SQLite (`backend/dev.db`), на проде Postgres.
 - `frontend/` — React + Vite + MathJax. В проде бэкенд сам раздаёт собранный `frontend/dist`.
+- Адреса: у каждой вкладки, проекта и текста проекта своя ссылка — часть адреса после `#` (`frontend/src/route.ts`: `#/dashboard`, `#/index`, `#/trainer`, `#/projects/<slug>`, `#/projects/<slug>/text`), «Назад»/«Вперёд» браузера ходят по ним (28/11/2026: она заметила, что ссылки не меняются). Новая вкладка или вид — вписать туда. Именно `#`, а не путь: `/projects/...` — адреса API.
 - `backend/app/ingestion/extracted/*.json` — весь контент (одна статья = один файл). Общие понятия, не относящиеся ни к одной статье (алгебра Грассмана, теорема Пуанкаре–Биркгофа–Витта), — в `glossary.json` там же.
 - `backend/app/ingestion/talks_metadata.json` — снимок метаданных докладов из Notion.
 - `data/sources/<код доклада>/` — PDF для панели источника. `data/raw/` — выгрузка Notion, есть только локально, **не трогать**.
